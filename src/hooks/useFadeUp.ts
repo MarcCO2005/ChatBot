@@ -3,6 +3,8 @@ import { RefObject, useEffect } from "react";
 
 export function useFadeUp(ref: RefObject<HTMLElement | null>) {
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const container = ref.current;
     if (!container) return;
 

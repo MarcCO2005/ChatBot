@@ -33,14 +33,14 @@ export function useStickyCards(
     window.addEventListener("scroll", handleScroll, { passive: true });
     handleScroll();
 
-    const onResize = () => {
-      if (!isDesktopMq.matches) setActiveIndex(0);
+    const onMqChange = (e: MediaQueryListEvent) => {
+      if (!e.matches) setActiveIndex(0);
     };
-    window.addEventListener("resize", onResize);
+    isDesktopMq.addEventListener("change", onMqChange);
 
     return () => {
       window.removeEventListener("scroll", handleScroll);
-      window.removeEventListener("resize", onResize);
+      isDesktopMq.removeEventListener("change", onMqChange);
     };
   }, [wrapperRef, cardCount]);
 
