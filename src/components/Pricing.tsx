@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Check, Zap, Star } from "lucide-react";
+import { useFadeUp } from "@/hooks/useFadeUp";
 
 const plans = [
   {
@@ -59,26 +60,25 @@ const plans = [
 
 export default function Pricing() {
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
-      { threshold: 0.1 }
-    );
-    ref.current?.querySelectorAll(".section-fade").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  useFadeUp(ref);
 
   return (
-    <section ref={ref} id="precios" className="py-24 relative overflow-hidden">
+    <section
+      ref={ref}
+      id="precios"
+      className="py-24 relative overflow-hidden"
+      data-accent="#38bdf8"
+    >
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[200px] rounded-full bg-violet-600/5 blur-[80px]" />
       </div>
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="section-fade text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4"
-            style={{ background: "rgba(139,92,246,0.1)", border: "1px solid rgba(139,92,246,0.25)" }}>
+        <div className="text-center mb-12" data-fade-up data-delay="0">
+          <div
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4"
+            style={{ background: "rgba(139,92,246,0.1)", border: "1px solid rgba(139,92,246,0.25)" }}
+          >
             <Zap className="w-3.5 h-3.5 text-violet-400" />
             <span className="text-violet-300">Precios transparentes</span>
           </div>
@@ -96,23 +96,24 @@ export default function Pricing() {
           {plans.map((plan, i) => (
             <div
               key={plan.name}
-              className={`section-fade card-hover rounded-2xl p-6 flex flex-col relative overflow-hidden ${
-                plan.popular ? "glow-purple" : ""
-              }`}
+              className={`card-hover rounded-2xl p-6 flex flex-col relative overflow-hidden ${plan.popular ? "glow-purple" : ""}`}
               style={{
                 background: plan.popular ? "rgba(20,16,40,0.95)" : "rgba(14,14,26,0.8)",
                 border: plan.popular
                   ? "1px solid rgba(139,92,246,0.4)"
                   : "1px solid rgba(255,255,255,0.06)",
-                transitionDelay: `${i * 100}ms`,
               }}
+              data-fade-up
+              data-delay={i * 100}
             >
               {plan.popular && (
                 <div className="absolute inset-0 bg-gradient-to-br from-violet-600/10 to-indigo-600/5 pointer-events-none rounded-2xl" />
               )}
               {plan.popular && (
-                <div className="absolute top-4 right-4 flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold"
-                  style={{ background: "rgba(139,92,246,0.2)", border: "1px solid rgba(139,92,246,0.4)" }}>
+                <div
+                  className="absolute top-4 right-4 flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold"
+                  style={{ background: "rgba(139,92,246,0.2)", border: "1px solid rgba(139,92,246,0.4)" }}
+                >
                   <Star className="w-3 h-3 text-violet-400 fill-violet-400" />
                   <span className="text-violet-300">Popular</span>
                 </div>
@@ -144,9 +145,7 @@ export default function Pricing() {
 
               <a
                 href="#contacto"
-                className={`relative text-sm font-semibold text-center py-3 rounded-xl transition-all ${
-                  plan.popular ? "btn-primary text-white" : "btn-secondary text-white/80"
-                }`}
+                className={`relative text-sm font-semibold text-center py-3 rounded-xl transition-all ${plan.popular ? "btn-primary text-white" : "btn-secondary text-white/80"}`}
               >
                 {plan.cta}
               </a>
@@ -154,7 +153,7 @@ export default function Pricing() {
           ))}
         </div>
 
-        <div className="section-fade mt-8 text-center text-sm text-white/30">
+        <div className="mt-8 text-center text-sm text-white/30" data-fade-up data-delay="300">
           Todos los precios sin IVA · Pago mensual o anual (ahorra 20%) · Soporte en español
         </div>
       </div>
