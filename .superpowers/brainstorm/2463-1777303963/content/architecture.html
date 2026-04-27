@@ -1,0 +1,60 @@
+<h2>Diseño — Sección 1: Arquitectura</h2>
+<p class="subtitle">Cómo se integra todo en el Next.js existente</p>
+
+<div class="section">
+  <h3>Capas del sistema</h3>
+  <div style="display:flex;flex-direction:column;gap:12px;margin-top:16px;">
+
+    <div style="background:rgba(139,92,246,0.12);border:1px solid rgba(139,92,246,0.35);border-radius:12px;padding:16px 20px;">
+      <div class="label" style="color:#a78bfa;margin-bottom:6px;">CAPA 1 — layout.tsx</div>
+      <strong style="color:#f0f0ff;">SmoothScrollProvider</strong>
+      <p style="color:#94949e;margin-top:4px;font-size:14px;">Componente client que inicializa Lenis y lo expone vía Context. Envuelve todo el layout. Lenis intercepta el scroll nativo y aplica easing suave (ease: 0.1).</p>
+    </div>
+
+    <div style="text-align:center;color:#555;font-size:20px;">↓</div>
+
+    <div style="background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:16px 20px;">
+      <div class="label" style="color:#38bdf8;margin-bottom:6px;">CAPA 2 — hooks/</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:8px;">
+        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;">
+          <strong style="color:#f0f0ff;font-size:13px;">useScrollAccent</strong>
+          <p style="color:#94949e;font-size:12px;margin-top:4px;">Actualiza <code style="color:#a78bfa;">--accent</code> CSS var según qué sección es visible. Usa IntersectionObserver.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;">
+          <strong style="color:#f0f0ff;font-size:13px;">useParallax</strong>
+          <p style="color:#94949e;font-size:12px;margin-top:4px;">RAF + Lenis scroll Y → <code style="color:#a78bfa;">translateY</code> en blobs del Hero.</p>
+        </div>
+        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;">
+          <strong style="color:#f0f0ff;font-size:13px;">useStickyCards</strong>
+          <p style="color:#94949e;font-size:12px;margin-top:4px;">Controla cuál de las 6 feature-cards de Solution es "activa" mientras la sección es sticky.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;color:#555;font-size:20px;">↓</div>
+
+    <div style="background:rgba(14,14,26,0.9);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 20px;">
+      <div class="label" style="color:#94949e;margin-bottom:10px;">CAPA 3 — Componentes afectados</div>
+      <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px;">
+        <div style="text-align:center;padding:8px;background:rgba(139,92,246,0.08);border-radius:8px;font-size:13px;color:#c4b5fd;">Hero</div>
+        <div style="text-align:center;padding:8px;background:rgba(139,92,246,0.08);border-radius:8px;font-size:13px;color:#c4b5fd;">Problems</div>
+        <div style="text-align:center;padding:8px;background:rgba(139,92,246,0.2);border-radius:8px;font-size:13px;color:#a78bfa;font-weight:600;">Solution ★</div>
+        <div style="text-align:center;padding:8px;background:rgba(139,92,246,0.08);border-radius:8px;font-size:13px;color:#c4b5fd;">Pricing</div>
+        <div style="text-align:center;padding:8px;background:rgba(139,92,246,0.08);border-radius:8px;font-size:13px;color:#c4b5fd;">globals.css</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="section">
+  <h3>Ficheros nuevos</h3>
+  <div style="font-family:monospace;font-size:13px;color:#94949e;margin-top:10px;line-height:2;">
+    <div><span style="color:#38bdf8;">src/components/</span><span style="color:#f0f0ff;">SmoothScrollProvider.tsx</span> — Lenis init + Context</div>
+    <div><span style="color:#38bdf8;">src/hooks/</span><span style="color:#f0f0ff;">useScrollAccent.ts</span> — cambio de acento</div>
+    <div><span style="color:#38bdf8;">src/hooks/</span><span style="color:#f0f0ff;">useParallax.ts</span> — parallax blobs</div>
+    <div><span style="color:#38bdf8;">src/hooks/</span><span style="color:#f0f0ff;">useStickyCards.ts</span> — sticky Solution</div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:24px;">¿Esta arquitectura te parece bien? Responde en el terminal.</p>

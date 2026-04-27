@@ -1,0 +1,75 @@
+<h2>Diseño — Sección 2: Efectos por componente</h2>
+<p class="subtitle">Qué hace exactamente cada animación y dónde vive</p>
+
+<div class="section">
+  <div style="display:flex;flex-direction:column;gap:10px;margin-top:8px;">
+
+    <div style="background:rgba(14,14,26,0.9);border:1px solid rgba(139,92,246,0.3);border-radius:12px;padding:16px 20px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:rgba(139,92,246,0.2);color:#a78bfa;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;">Hero</span>
+        <strong style="color:#f0f0ff;">Parallax + Fade-in escalonado</strong>
+      </div>
+      <ul style="color:#94949e;font-size:13px;line-height:1.9;list-style:none;">
+        <li>→ Los dos blobs decorativos (-left-32, -right-32) se mueven a <code style="color:#a78bfa;">translateY(scrollY * 0.15)</code> via RAF — efecto sutil de profundidad</li>
+        <li>→ El hero-grid de fondo se mueve a <code style="color:#a78bfa;">translateY(scrollY * 0.05)</code> — parallax muy lento</li>
+        <li>→ El fade-in de hero-items se mantiene tal cual (ya funciona bien)</li>
+        <li>→ Acento: violeta <code style="color:#a78bfa;">#8b5cf6</code> (por defecto)</li>
+      </ul>
+    </div>
+
+    <div style="background:rgba(14,14,26,0.9);border:1px solid rgba(239,68,68,0.25);border-radius:12px;padding:16px 20px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:rgba(239,68,68,0.15);color:#f87171;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;">Problems</span>
+        <strong style="color:#f0f0ff;">Fade-up escalonado + cambio de acento</strong>
+      </div>
+      <ul style="color:#94949e;font-size:13px;line-height:1.9;list-style:none;">
+        <li>→ Cards de problemas: <code style="color:#f87171;">opacity 0 → 1</code> + <code style="color:#f87171;">translateY(30px → 0)</code> con stagger de 100ms entre items</li>
+        <li>→ Al entrar al viewport: <code style="color:#f87171;">--accent</code> transiciona a rojo <code style="color:#f87171;">#ef4444</code> (señal de dolor)</li>
+        <li>→ Transición CSS: <code style="color:#94949e;">color 0.6s ease</code> en todos los elementos que usen <code style="color:#a78bfa;">--accent</code></li>
+      </ul>
+    </div>
+
+    <div style="background:rgba(14,14,26,0.9);border:1px solid rgba(139,92,246,0.5);border-radius:12px;padding:16px 20px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:rgba(139,92,246,0.25);color:#a78bfa;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;">Solution ★ STICKY</span>
+        <strong style="color:#f0f0ff;">Sticky scroll — cards aparecen una a una</strong>
+      </div>
+      <ul style="color:#94949e;font-size:13px;line-height:1.9;list-style:none;">
+        <li>→ Sección tiene <code style="color:#a78bfa;">height: 400vh</code> — ocupa 4 pantallas de scroll</li>
+        <li>→ Panel interior: <code style="color:#a78bfa;">position: sticky; top: 0; height: 100vh</code></li>
+        <li>→ <code style="color:#a78bfa;">useStickyCards</code> calcula el progreso (0-1) dentro de la sección sticky</li>
+        <li>→ Cada una de las 6 cards aparece en su tramo de progreso (0/6, 1/6, 2/6…)</li>
+        <li>→ Card activa: <code style="color:#a78bfa;">opacity 1 + scale 1 + translateX 0</code>. Inactivas: <code style="color:#a78bfa;">opacity 0.3 + scale 0.95</code></li>
+        <li>→ Acento vuelve a violeta <code style="color:#a78bfa;">#8b5cf6</code></li>
+      </ul>
+    </div>
+
+    <div style="background:rgba(14,14,26,0.9);border:1px solid rgba(56,189,248,0.25);border-radius:12px;padding:16px 20px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:rgba(56,189,248,0.12);color:#38bdf8;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;">Pricing / Testimonials / CTA</span>
+        <strong style="color:#f0f0ff;">Fade-up + acento azul sky</strong>
+      </div>
+      <ul style="color:#94949e;font-size:13px;line-height:1.9;list-style:none;">
+        <li>→ Mismo stagger fade-up que Problems, mejorado con el hook useParallax en el blob de fondo</li>
+        <li>→ Al entrar Pricing: <code style="color:#38bdf8;">--accent → #38bdf8</code> (sky blue, color de confianza/precio)</li>
+        <li>→ Progress bar de scroll en el borde superior de la ventana (1px, color <code style="color:#a78bfa;">--accent</code>)</li>
+      </ul>
+    </div>
+
+    <div style="background:rgba(14,14,26,0.9);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px 20px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+        <span style="background:rgba(255,255,255,0.06);color:#94949e;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;">globals.css</span>
+        <strong style="color:#f0f0ff;">Variables + transiciones globales</strong>
+      </div>
+      <ul style="color:#94949e;font-size:13px;line-height:1.9;list-style:none;">
+        <li>→ <code style="color:#a78bfa;">--accent</code> añadida como CSS var con <code style="color:#a78bfa;">transition: 0.6s ease</code></li>
+        <li>→ <code style="color:#a78bfa;">will-change: transform</code> en elementos parallax</li>
+        <li>→ <code style="color:#a78bfa;">@media (prefers-reduced-motion)</code> desactiva todas las animaciones</li>
+        <li>→ Lenis smooth: <code style="color:#a78bfa;">lerp: 0.1, duration: 1.2</code></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:20px;">¿Este mapa de efectos está bien o quieres cambiar algo? Responde en el terminal.</p>
