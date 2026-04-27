@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Zap, Brain, Target, RefreshCw, Shield, BarChart3 } from "lucide-react";
+import { useStickyCards } from "@/hooks/useStickyCards";
 
 const features = [
   {
@@ -36,77 +37,137 @@ const features = [
 ];
 
 export default function Solution() {
-  const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
-      { threshold: 0.1 }
-    );
-    ref.current?.querySelectorAll(".section-fade").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const activeIndex = useStickyCards(wrapperRef, features.length);
 
   return (
-    <section ref={ref} id="solucion" className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-violet-600/5 blur-[100px]" />
-      </div>
+    <div
+      ref={wrapperRef}
+      className="solution-wrapper"
+      id="solucion"
+      data-accent="#8b5cf6"
+    >
+      <div className="solution-sticky py-20 md:py-0">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 w-full">
 
-      <div className="relative max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="section-fade text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4"
-            style={{ background: "rgba(139,92,246,0.1)", border: "1px solid rgba(139,92,246,0.25)" }}>
-            <Zap className="w-3.5 h-3.5 text-violet-400" />
-            <span className="text-violet-300">La solución</span>
-          </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4">
-            Un empleado digital que{" "}
-            <span className="gradient-text">nunca falla, nunca duerme</span>
-          </h2>
-          <p className="text-white/50 text-lg max-w-2xl mx-auto">
-            Nuestros chatbots no son respuestas enlatadas. Son agentes de IA que
-            entienden contexto, mantienen conversaciones naturales y cierran ventas.
-          </p>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {features.map((f, i) => (
-            <div
-              key={f.title}
-              className="section-fade card-hover rounded-2xl p-6"
-              style={{
-                background: "rgba(14,14,26,0.8)",
-                border: "1px solid rgba(255,255,255,0.06)",
-                transitionDelay: `${i * 80}ms`,
-              }}
-            >
+          {/* Mobile: plain stacked layout */}
+          <div className="md:hidden">
+            <div className="text-center mb-12">
               <div
-                className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
-                style={{ background: "rgba(139,92,246,0.12)", border: "1px solid rgba(139,92,246,0.2)" }}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4"
+                style={{ background: "rgba(139,92,246,0.1)", border: "1px solid rgba(139,92,246,0.25)" }}
               >
-                <f.icon className="w-5 h-5 text-violet-400" />
+                <Zap className="w-3.5 h-3.5 text-violet-400" />
+                <span className="text-violet-300">La solución</span>
               </div>
-              <h3 className="font-semibold text-white mb-2">{f.title}</h3>
-              <p className="text-sm text-white/50 leading-relaxed">{f.desc}</p>
+              <h2 className="text-3xl sm:text-4xl font-bold mb-4">
+                Un empleado digital que{" "}
+                <span className="gradient-text">nunca falla, nunca duerme</span>
+              </h2>
+              <p className="text-white/50 text-lg max-w-2xl mx-auto">
+                Nuestros chatbots no son respuestas enlatadas. Son agentes de IA que
+                entienden contexto, mantienen conversaciones naturales y cierran ventas.
+              </p>
             </div>
-          ))}
-        </div>
-
-        <div
-          className="section-fade mt-16 rounded-2xl p-8 md:p-12 text-center relative overflow-hidden"
-          style={{ background: "rgba(139,92,246,0.08)", border: "1px solid rgba(139,92,246,0.2)" }}
-        >
-          <div className="absolute inset-0 bg-gradient-to-br from-violet-600/10 to-sky-500/5 pointer-events-none rounded-2xl" />
-          <div className="relative">
-            <p className="text-4xl md:text-5xl font-bold gradient-text mb-3">ROI promedio: 8x</p>
-            <p className="text-white/60 text-lg">
-              Nuestros clientes recuperan la inversión en menos de 60 días.
-              El chatbot medio genera 3x más leads que el formulario de contacto anterior.
-            </p>
+            <div className="grid sm:grid-cols-2 gap-5">
+              {features.map((f) => (
+                <div
+                  key={f.title}
+                  className="rounded-2xl p-6"
+                  style={{ background: "rgba(14,14,26,0.8)", border: "1px solid rgba(255,255,255,0.06)" }}
+                >
+                  <div
+                    className="w-10 h-10 rounded-xl flex items-center justify-center mb-4"
+                    style={{ background: "rgba(139,92,246,0.12)", border: "1px solid rgba(139,92,246,0.2)" }}
+                  >
+                    <f.icon className="w-5 h-5 text-violet-400" />
+                  </div>
+                  <h3 className="font-semibold text-white mb-2">{f.title}</h3>
+                  <p className="text-sm text-white/50 leading-relaxed">{f.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
+
+          {/* Desktop: sticky two-column layout */}
+          <div className="hidden md:flex gap-16 items-center h-screen">
+            {/* Left: static title panel */}
+            <div className="w-2/5 flex-shrink-0">
+              <div
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-6"
+                style={{ background: "rgba(139,92,246,0.1)", border: "1px solid rgba(139,92,246,0.25)" }}
+              >
+                <Zap className="w-3.5 h-3.5 text-violet-400" />
+                <span className="text-violet-300">La solución</span>
+              </div>
+              <h2 className="text-4xl lg:text-5xl font-bold mb-4 leading-tight">
+                Un empleado digital que{" "}
+                <span className="gradient-text">nunca falla, nunca duerme</span>
+              </h2>
+              <p className="text-white/50 text-lg leading-relaxed">
+                Nuestros chatbots no son respuestas enlatadas. Son agentes de IA que
+                entienden contexto, mantienen conversaciones naturales y cierran ventas.
+              </p>
+
+              {/* Progress dots */}
+              <div className="flex gap-2 mt-10">
+                {features.map((_, i) => (
+                  <div
+                    key={i}
+                    className="h-1 rounded-full"
+                    style={{
+                      width: i === activeIndex ? "28px" : "8px",
+                      background:
+                        i === activeIndex
+                          ? "var(--accent)"
+                          : "rgba(255,255,255,0.15)",
+                      transition: "width 0.3s ease, background 0.3s ease",
+                    }}
+                  />
+                ))}
+              </div>
+
+              <p className="text-xs text-white/25 mt-3">
+                {activeIndex + 1} / {features.length}
+              </p>
+            </div>
+
+            {/* Right: card stack */}
+            <div className="flex-1 relative" style={{ height: "360px" }}>
+              {features.map((f, i) => {
+                const isActive = i === activeIndex;
+                const isPast = i < activeIndex;
+                return (
+                  <div
+                    key={f.title}
+                    className="solution-card absolute inset-0 rounded-2xl p-8"
+                    style={{
+                      background: "rgba(14,14,26,0.9)",
+                      border: `1px solid ${isActive ? "rgba(139,92,246,0.35)" : "rgba(255,255,255,0.06)"}`,
+                      opacity: isActive ? 1 : isPast ? 0.15 : 0,
+                      transform: `scale(${isActive ? 1 : isPast ? 0.94 : 0.96}) translateX(${isActive ? 0 : isPast ? -24 : 40}px)`,
+                      transition: "opacity 0.4s ease, transform 0.4s ease, border-color 0.4s ease",
+                      zIndex: isActive ? 2 : 0,
+                      pointerEvents: isActive ? "auto" : "none",
+                      boxShadow: isActive ? "0 0 40px rgba(139,92,246,0.12)" : "none",
+                    }}
+                  >
+                    <div
+                      className="w-12 h-12 rounded-xl flex items-center justify-center mb-6"
+                      style={{ background: "rgba(139,92,246,0.12)", border: "1px solid rgba(139,92,246,0.2)" }}
+                    >
+                      <f.icon className="w-6 h-6 text-violet-400" />
+                    </div>
+                    <h3 className="text-xl font-semibold text-white mb-3">{f.title}</h3>
+                    <p className="text-white/55 leading-relaxed">{f.desc}</p>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
         </div>
       </div>
-    </section>
+    </div>
   );
 }
