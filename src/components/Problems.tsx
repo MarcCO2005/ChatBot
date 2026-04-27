@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Clock, TrendingDown, PhoneOff, UserX, AlertTriangle } from "lucide-react";
+import { useFadeUp } from "@/hooks/useFadeUp";
 
 const problems = [
   {
@@ -35,28 +36,21 @@ const problems = [
 
 export default function Problems() {
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("visible");
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-    ref.current?.querySelectorAll(".section-fade").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  useFadeUp(ref);
 
   return (
-    <section ref={ref} className="py-24 relative overflow-hidden" id="problemas">
+    <section
+      ref={ref}
+      className="py-24 relative overflow-hidden"
+      id="problemas"
+      data-accent="#ef4444"
+    >
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="section-fade text-center mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4"
-            style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)" }}>
+        <div className="text-center mb-16" data-fade-up data-delay="0">
+          <div
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4"
+            style={{ background: "rgba(239,68,68,0.1)", border: "1px solid rgba(239,68,68,0.2)" }}
+          >
             <AlertTriangle className="w-3.5 h-3.5 text-red-400" />
             <span className="text-red-300">El coste del inmovilismo</span>
           </div>
@@ -74,19 +68,20 @@ export default function Problems() {
           {problems.map((p, i) => (
             <div
               key={p.title}
-              className="section-fade card-hover rounded-2xl p-6 relative overflow-hidden"
+              className="card-hover rounded-2xl p-6 relative overflow-hidden"
               style={{
                 background: "rgba(14,14,26,0.8)",
                 border: "1px solid rgba(255,255,255,0.06)",
-                transitionDelay: `${i * 100}ms`,
               }}
+              data-fade-up
+              data-delay={i * 100}
             >
               <div
                 className={`absolute inset-0 bg-gradient-to-br ${p.color} opacity-40 pointer-events-none rounded-2xl`}
               />
               <div className="relative flex gap-4">
                 <div
-                  className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0`}
+                  className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
                   style={{ background: "rgba(255,255,255,0.05)" }}
                 >
                   <p.icon className={`w-5 h-5 ${p.accent}`} />
