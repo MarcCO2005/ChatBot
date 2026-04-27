@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef } from "react";
 import { ArrowRight, Play, CheckCircle2, Star } from "lucide-react";
+import { useParallax } from "@/hooks/useParallax";
 
 const badges = [
   "Sin tarjeta de crédito",
@@ -17,6 +18,9 @@ const stats = [
 
 export default function Hero() {
   const ref = useRef<HTMLDivElement>(null);
+  const blobLeftOffset = useParallax(0.12);
+  const blobRightOffset = useParallax(-0.08);
+  const gridOffset = useParallax(0.04);
 
   useEffect(() => {
     const el = ref.current;
@@ -37,10 +41,25 @@ export default function Hero() {
     <section
       ref={ref}
       className="relative min-h-screen flex items-center justify-center overflow-hidden hero-grid pt-16"
+      data-accent="#8b5cf6"
     >
       <div className="radial-fade absolute inset-0 pointer-events-none" />
-      <div className="absolute top-1/4 -left-32 w-64 h-64 rounded-full bg-violet-600/10 blur-[80px] pointer-events-none" />
-      <div className="absolute top-1/3 -right-32 w-64 h-64 rounded-full bg-sky-500/10 blur-[80px] pointer-events-none" />
+
+      {/* Parallax blobs */}
+      <div
+        className="parallax-target absolute top-1/4 -left-32 w-64 h-64 rounded-full bg-violet-600/10 blur-[80px] pointer-events-none"
+        style={{ transform: `translateY(${blobLeftOffset}px)` }}
+      />
+      <div
+        className="parallax-target absolute top-1/3 -right-32 w-64 h-64 rounded-full bg-sky-500/10 blur-[80px] pointer-events-none"
+        style={{ transform: `translateY(${blobRightOffset}px)` }}
+      />
+
+      {/* Parallax grid overlay */}
+      <div
+        className="parallax-target absolute inset-0 hero-grid pointer-events-none"
+        style={{ transform: `translateY(${gridOffset}px)` }}
+      />
 
       <div className="relative max-w-5xl mx-auto px-4 sm:px-6 text-center py-20">
         <div
@@ -134,14 +153,11 @@ export default function Hero() {
           style={{ opacity: 0, transform: "translateY(20px)", transition: "all 0.6s ease" }}
         >
           <div className="flex -space-x-2">
-            {["A","B","C","D","E"].map((l, i) => (
+            {["A", "B", "C", "D", "E"].map((l, i) => (
               <div
                 key={l}
                 className="w-7 h-7 rounded-full border-2 border-[#08080f] flex items-center justify-center text-xs font-bold"
-                style={{
-                  background: `hsl(${240 + i * 30}, 60%, 50%)`,
-                  zIndex: 5 - i,
-                }}
+                style={{ background: `hsl(${240 + i * 30}, 60%, 50%)`, zIndex: 5 - i }}
               >
                 {l}
               </div>
@@ -149,7 +165,7 @@ export default function Hero() {
           </div>
           <div className="flex items-center gap-1.5 text-sm text-white/50">
             <div className="flex">
-              {[1,2,3,4,5].map(n => (
+              {[1, 2, 3, 4, 5].map((n) => (
                 <Star key={n} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
               ))}
             </div>
