@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { useFadeUp } from "@/hooks/useFadeUp";
 
 const guarantees = [
   "Setup completo en 48h",
@@ -11,26 +12,20 @@ const guarantees = [
 
 export default function CTAFinal() {
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
-      { threshold: 0.2 }
-    );
-    ref.current?.querySelectorAll(".section-fade").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  useFadeUp(ref);
 
   return (
-    <section ref={ref} className="py-24 relative overflow-hidden">
+    <section ref={ref} className="py-24 relative overflow-hidden" data-accent="#38bdf8">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] rounded-full bg-violet-600/10 blur-[100px]" />
       </div>
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <div
-          className="section-fade rounded-3xl p-10 md:p-16 relative overflow-hidden"
+          className="rounded-3xl p-10 md:p-16 relative overflow-hidden"
           style={{ background: "rgba(18,14,36,0.95)", border: "1px solid rgba(139,92,246,0.25)" }}
+          data-fade-up
+          data-delay="0"
         >
           <div className="absolute inset-0 bg-gradient-to-br from-violet-600/12 via-transparent to-sky-500/8 pointer-events-none rounded-3xl" />
 

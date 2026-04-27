@@ -1,6 +1,7 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import { Star, Quote } from "lucide-react";
+import { useFadeUp } from "@/hooks/useFadeUp";
 
 const testimonials = [
   {
@@ -61,22 +62,16 @@ const testimonials = [
 
 export default function Testimonials() {
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && e.target.classList.add("visible")),
-      { threshold: 0.05 }
-    );
-    ref.current?.querySelectorAll(".section-fade").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  useFadeUp(ref);
 
   return (
-    <section ref={ref} id="testimonios" className="py-24 relative overflow-hidden">
+    <section ref={ref} id="testimonios" className="py-24 relative overflow-hidden" data-accent="#38bdf8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <div className="section-fade text-center mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4"
-            style={{ background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.2)" }}>
+        <div className="text-center mb-12" data-fade-up data-delay="0">
+          <div
+            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium mb-4"
+            style={{ background: "rgba(251,191,36,0.1)", border: "1px solid rgba(251,191,36,0.2)" }}
+          >
             <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
             <span className="text-amber-300">+500 empresas confían en nosotros</span>
           </div>
@@ -94,12 +89,13 @@ export default function Testimonials() {
           {testimonials.map((t, i) => (
             <div
               key={t.name}
-              className="section-fade card-hover rounded-2xl p-6 flex flex-col gap-4"
+              className="card-hover rounded-2xl p-6 flex flex-col gap-4"
               style={{
                 background: "rgba(14,14,26,0.8)",
                 border: "1px solid rgba(255,255,255,0.06)",
-                transitionDelay: `${i * 80}ms`,
               }}
+              data-fade-up
+              data-delay={i * 80}
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
